@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --charcoal: #1A1A1A; --summit: #3A3A3A; --ridge: #6B6B6B; --mist: #D4D4D4; --cloud: #F5F5F5; --peak: #FFFFFF;
+    --navy: #1a2744; --gold: #c9a227; --gold-light: #f7f0d8; --navy-light: #e8ecf3;
+    --green: #1a6b47; --green-light: #e6f4ed;
+    --sense: #8b3a62; --sense-light: #f5e8ef;
+    --system: #2563eb; --system-light: #eff4ff;
+    --task: #6b6b6b; --task-light: #f0f0f0;
+  }
+  body { font-family: 'Noto Sans JP', sans-serif; background: var(--peak); color: var(--charcoal); width: 1100px; margin: 0 auto; padding: 40px 48px 32px; font-size: 12px; line-height: 1.7; }
+
+  h1 { font-size: 24px; font-weight: 900; color: var(--charcoal); margin-bottom: 4px; }
+  h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--navy); }
+  h3 { font-size: 13px; font-weight: 800; color: var(--charcoal); margin: 16px 0 8px; }
+
+  .subtitle { font-size: 11px; color: var(--ridge); }
+  .gold-bar { width: 40px; height: 2px; background: var(--gold); margin: 8px 0 6px; }
+
+  /* 表 */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 10px; }
+  th { background: var(--navy); color: var(--peak); padding: 8px 10px; text-align: left; font-weight: 700; font-size: 9px; letter-spacing: 0.5px; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--cloud); vertical-align: top; line-height: 1.5; }
+  tr:hover td { background: var(--cloud); }
+
+  .cat-sense { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 8px; font-weight: 800; background: var(--sense-light); color: var(--sense); }
+  .cat-system { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 8px; font-weight: 800; background: var(--system-light); color: var(--system); }
+  .cat-task { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 8px; font-weight: 800; background: var(--task-light); color: var(--task); }
+
+  /* カード */
+  .card { padding: 14px 18px; border-radius: 8px; margin-bottom: 8px; }
+  .card-navy { background: var(--navy-light); border-left: 3px solid var(--navy); }
+  .card-gold { background: var(--gold-light); border-left: 3px solid var(--gold); }
+  .card-green { background: var(--green-light); border-left: 3px solid var(--green); }
+  .card-title { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+  .card-body { font-size: 10px; color: var(--summit); line-height: 1.6; }
+
+  /* To-Beフロー */
+  .tobe-step { display: flex; gap: 12px; margin-bottom: 6px; align-items: flex-start; }
+  .tobe-who { width: 36px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+  .tobe-ai { background: var(--navy); color: var(--gold); }
+  .tobe-human { background: var(--gold); color: var(--charcoal); }
+  .tobe-both { background: var(--summit); color: var(--peak); }
+  .tobe-content { flex: 1; }
+  .tobe-title { font-size: 11px; font-weight: 700; color: var(--charcoal); }
+  .tobe-desc { font-size: 9px; color: var(--ridge); }
+  .tobe-divider { text-align: center; padding: 2px 0; color: var(--mist); font-size: 10px; margin: 2px 0; }
+
+  /* ダッシュボード概要 */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dash-card { padding: 12px 16px; border-radius: 8px; border: 1px solid var(--mist); }
+  .dash-title { font-size: 11px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .dash-items { font-size: 9px; color: var(--ridge); line-height: 1.7; }
+
+  .legend { display: flex; gap: 16px; margin: 8px 0 14px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 700; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .section-note { padding: 10px 16px; border-radius: 6px; background: var(--cloud); font-size: 10px; color: var(--summit); line-height: 1.6; margin: 8px 0; }
+
+  .phase-label { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 9px; font-weight: 800; margin: 10px 0 6px; }
+</style>
+</head>
+<body>
+
+<!-- タイトル -->
+<div style="text-align:center; margin-bottom:28px;">
+  <div style="font-size:10px; font-weight:700; font-style:italic; letter-spacing:3px; color:var(--gold); margin-bottom:10px;">CommerceX M&A</div>
+  <h1>AI BPR（業務再設計）分析レポート</h1>
+  <div class="gold-bar" style="margin:8px auto;"></div>
+  <p class="subtitle">業務フロー全体図に基づくAI適用分析と新オペレーション設計</p>
+</div>
+
+<!-- 設計思想 -->
+<div class="section-note" style="background:var(--navy-light); border-left:3px solid var(--navy);">
+  <strong style="color:var(--navy);">設計思想：</strong>人間は「商談」と「企業情報の取得」に集中する。それ以外の案件化・資料作成・マッチング・提案・進捗管理はAIが自律的に実行する。人間は日々のダッシュボードを見て「今日何をすべきか」を即座に把握し、対人折衝だけに時間を使う。
+</div>
+
+<!-- 凡例 -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--sense);"></div> 感覚系（人間の職人技）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--system);"></div> 仕組系（ルール化可能）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--task);"></div> 作業系（定型・自動化対象）</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ステップ1：業務の分解と3分類
+═══════════════════════════════════════════════ -->
+<h2>ステップ1：業務の分解と3分類</h2>
+
+<h3>集客フェーズ（ステップ1〜4）</h3>
+<table>
+<tr><th style="width:22%;">業務ステップ</th><th style="width:10%;">分類</th><th style="width:32%;">分類理由</th><th style="width:36%;">AI適用アイデア</th></tr>
+<tr><td>SNS投稿の企画・作成・投稿</td><td><span class="cat-task">作業系</span></td><td>テーマ→構成→文面→投稿の手順が定型化可能</td><td>AIが投稿文・画像案を自動生成、予約投稿ツールに連携。人間は承認のみ</td></tr>
+<tr><td>DM対象企業のリストアップ</td><td><span class="cat-task">作業系</span></td><td>業種・売上・代表者年齢等の条件で機械的に抽出可能</td><td>企業DBから条件フィルタリング→リスト自動生成→パーソナライズDM文面作成</td></tr>
+<tr><td>DM文面の作成・発送</td><td><span class="cat-task">作業系</span></td><td>テンプレート＋差し込みで対応可能</td><td>AIが企業情報に基づきパーソナライズ文面を生成、印刷・発送手配まで自動化</td></tr>
+<tr><td>広告クリエイティブ作成・運用</td><td><span class="cat-system">仕組系</span></td><td>ABテストの結果に基づく改善ルールが存在</td><td>AIがコピー・バリエーション生成、パフォーマンスデータに基づき自動改善</td></tr>
+<tr><td>紹介ネットワークの構築・維持</td><td><span class="cat-sense">感覚系</span></td><td>税理士・銀行等との人間関係は信頼ベース。紹介の「お願い」のタイミングや距離感は言語化困難</td><td>AI適用不可。ただしフォロー時期のリマインドや紹介者への報告メール案はAI生成可能</td></tr>
+<tr><td>YouTube台本・構成作成</td><td><span class="cat-system">仕組系</span></td><td>テーマ選定→構成→台本の流れにルールあり。過去反応データから判断可能</td><td>テーマ入力でAIが構成案・台本・サムネイル案を自動生成</td></tr>
+<tr><td>問い合わせ対応・面談日程調整</td><td><span class="cat-task">作業系</span></td><td>問い合わせフォーム→初期対応→カレンダー調整の定型プロセス</td><td>AIチャットボット＋カレンダー連携で自動対応・自動アポ設定</td></tr>
+</table>
+
+<h3>売り手フロー（面談〜契約）</h3>
+<table>
+<tr><th style="width:22%;">業務ステップ</th><th style="width:10%;">分類</th><th style="width:32%;">分類理由</th><th style="width:36%;">AI適用アイデア</th></tr>
+<tr><td>初回面談（ヒアリング＋サービス案内＋ロードマップ提案）</td><td><span class="cat-sense">感覚系</span></td><td>経営者の不安・本音を引き出す傾聴力、信頼を得る空気感の構築は言語化困難</td><td>面談そのものは人間。録音→AI文字起こし→ヒアリングシート＋ロードマップ案の自動生成</td></tr>
+<tr><td>2回目面談（詳細ヒアリング＋決算書受領＋重要事項説明）</td><td><span class="cat-sense">感覚系</span></td><td>相手の理解度に合わせた説明の緩急、懸念の察知は経験が必要</td><td>面談は人間。決算書→AI自動読み取り・分析。重要事項説明書はAIが案件条件に合わせて自動生成</td></tr>
+<tr><td>提携仲介契約の締結（クラウドサイン）</td><td><span class="cat-task">作業系</span></td><td>テンプレートへの情報差し込み→送信→署名の定型プロセス</td><td>ヒアリング情報から契約書を自動生成→クラウドサイン送信まで自動化</td></tr>
+</table>
+
+<h3>並行作業：案件化＆資料作成（売り手側）</h3>
+<table>
+<tr><th style="width:22%;">業務ステップ</th><th style="width:10%;">分類</th><th style="width:32%;">分類理由</th><th style="width:36%;">AI適用アイデア</th></tr>
+<tr><td>資料収集（決算書・契約書等）</td><td><span class="cat-task">作業系</span></td><td>必要資料リストに沿って依頼・回収する定型業務</td><td>必要資料チェックリスト自動生成→顧客にメール送信→受領状況を自動トラッキング</td></tr>
+<tr><td>追加インタビュー</td><td><span class="cat-sense">感覚系</span></td><td>表に出にくい強み・リスク・オーナーの想いを引き出す対話力が必要</td><td>面談は人間。録音→AI要約→既存ヒアリング情報に自動マージ</td></tr>
+<tr><td>プレDD（財務・法務リスク確認）</td><td><span class="cat-system">仕組系</span></td><td>チェック項目が定まっており、異常値の検出は一定のルールで判断可能</td><td>決算書PDF→AI自動読み取り→財務指標算出→リスクフラグ自動検出</td></tr>
+<tr><td>ノンネームシート作成</td><td><span class="cat-task">作業系</span></td><td>テンプレートにヒアリング情報を差し込む定型作業</td><td>蓄積情報から自動生成。人間は最終確認のみ</td></tr>
+<tr><td>概要書（IM）作成</td><td><span class="cat-system">仕組系</span></td><td>企業概要・財務分析・SWOT・バリュエーションの構成にルールあり</td><td>財務データ＋ヒアリング情報からIM全体をAIが自動ドラフト。バリュエーション（EV/EBITDA等）も自動算出</td></tr>
+<tr><td>バリューアッププラン提案</td><td><span class="cat-system">仕組系</span></td><td>IM分析結果から改善余地を特定するルールが存在</td><td>IM分析結果→改善施策のリストをAI自動提案→提案書ドラフト生成</td></tr>
+</table>
+
+<h3>並行作業：マッチング＆提案</h3>
+<table>
+<tr><th style="width:22%;">業務ステップ</th><th style="width:10%;">分類</th><th style="width:32%;">分類理由</th><th style="width:36%;">AI適用アイデア</th></tr>
+<tr><td>マッチング候補リストアップ</td><td><span class="cat-system">仕組系</span></td><td>業種・規模・シナジー・買収実績等のスコアリングルールで判断可能</td><td>売り手情報→企業DB検索→スコアリング→候補リスト＋推薦理由を自動生成</td></tr>
+<tr><td>候補先リストの提案許可取得（売り手）</td><td><span class="cat-sense">感覚系</span></td><td>競合への情報流出懸念など、売り手の心理に配慮した説明が必要</td><td>リスト＋各社の推薦理由はAI生成。提示・許可取得の会話は人間</td></tr>
+<tr><td>各社にノンネーム提案</td><td><span class="cat-task">作業系</span></td><td>許可済みリスト→メール送信の定型プロセス</td><td>候補先ごとにパーソナライズした提案メールをAI生成→自動送信→反応追跡</td></tr>
+<tr><td>関心企業へのNDA締結→IM提案</td><td><span class="cat-system">仕組系</span></td><td>関心表明→NDA送付→IM開示の流れにルールあり</td><td>関心フラグ検知→NDA自動生成・送付→署名後にIM自動開示</td></tr>
+<tr><td>重要事項説明＋仲介契約締結（買い手）</td><td><span class="cat-sense">感覚系</span></td><td>買い手企業の温度感を見極め、契約タイミングの判断は経験が必要</td><td>書類はAI生成。説明・合意形成は人間</td></tr>
+</table>
+
+<h3>トップ面談〜ディールフロー〜PMI</h3>
+<table>
+<tr><th style="width:22%;">業務ステップ</th><th style="width:10%;">分類</th><th style="width:32%;">分類理由</th><th style="width:36%;">AI適用アイデア</th></tr>
+<tr><td>トップ面談の準備</td><td><span class="cat-system">仕組系</span></td><td>双方の情報整理・アジェンダ・想定Q&A作成にルールあり</td><td>売り手・買い手情報を統合→アジェンダ＋想定Q&A＋論点整理をAI自動生成</td></tr>
+<tr><td>トップ面談のファシリテーション</td><td><span class="cat-sense">感覚系</span></td><td>経営者同士の化学反応を促す場づくり、タイミングの見極めは最高難度の感覚系</td><td>AI適用不可。M&A仲介者として最も価値を発揮する場面</td></tr>
+<tr><td>面談後の議事録・報告</td><td><span class="cat-task">作業系</span></td><td>録音→文字起こし→要約→報告の定型プロセス</td><td>録音→AI文字起こし→構造化議事録→双方への報告メール案を自動生成</td></tr>
+<tr><td>意向表明書・基本合意書の作成</td><td><span class="cat-system">仕組系</span></td><td>テンプレート＋条件差し込みのルールあり</td><td>合意条件からAIがドラフト自動生成。人間は条件交渉に集中</td></tr>
+<tr><td>条件交渉（価格・雇用条件等）</td><td><span class="cat-sense">感覚系</span></td><td>双方の感情・譲歩の限界値の察知、落としどころの提案は言語化困難</td><td>AI適用不可。ただしシミュレーション（条件を変えた場合のインパクト分析）はAI実行可能</td></tr>
+<tr><td>DD資料の整理・チェックリスト管理</td><td><span class="cat-task">作業系</span></td><td>必要資料リスト→収集状況追跡の定型プロセス</td><td>DDチェックリスト自動生成→収集状況自動トラッキング→不備アラート</td></tr>
+<tr><td>最終契約書（SPA）ドラフト</td><td><span class="cat-system">仕組系</span></td><td>基本合意をベースにSPA条項を構成するルールあり</td><td>AIがSPAドラフトを自動生成。リスク条項の過去事例比較も自動。最終は弁護士確認</td></tr>
+<tr><td>クロージング手続き管理</td><td><span class="cat-task">作業系</span></td><td>決済・届出・株式移転のチェックリストに沿った進捗管理</td><td>チェックリスト自動生成→進捗自動追跡→期限リマインド</td></tr>
+<tr><td>PMI計画策定</td><td><span class="cat-system">仕組系</span></td><td>100日プランのフレームワークが存在し、DD結果から導出可能</td><td>DD結果＋両社情報からPMI計画書ドラフトをAI生成</td></tr>
+</table>
+
+<!-- 分類サマリー -->
+<h3>分類サマリー</h3>
+<div style="display:flex; gap:12px; margin-bottom:16px;">
+  <div style="flex:1; padding:14px; border-radius:8px; background:var(--sense-light); text-align:center;">
+    <div style="font-size:24px; font-weight:900; color:var(--sense);">7</div>
+    <div style="font-size:10px; font-weight:700; color:var(--sense);">感覚系</div>
+    <div style="font-size:8px; color:var(--ridge); margin-top:2px;">人間が担う</div>
+  </div>
+  <div style="flex:1; padding:14px; border-radius:8px; background:var(--system-light); text-align:center;">
+    <div style="font-size:24px; font-weight:900; color:var(--system);">9</div>
+    <div style="font-size:10px; font-weight:700; color:var(--system);">仕組系</div>
+    <div style="font-size:8px; color:var(--ridge); margin-top:2px;">AIが起案→人間が判断</div>
+  </div>
+  <div style="flex:1; padding:14px; border-radius:8px; background:var(--task-light); text-align:center;">
+    <div style="font-size:24px; font-weight:900; color:var(--task);">10</div>
+    <div style="font-size:10px; font-weight:700; color:var(--task);">作業系</div>
+    <div style="font-size:8px; color:var(--ridge); margin-top:2px;">AIが完全自動化</div>
+  </div>
+</div>
+
+<div class="section-note">
+  全26業務中、<strong>19業務（73%）がAIで自動化または大幅効率化可能</strong>。人間が本質的に担うべき業務は7つの「感覚系」のみ。特に面談・交渉・信頼構築に人間のリソースを100%集中させることが可能。
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ステップ2：AI BPR（業務再設計）の提案
+═══════════════════════════════════════════════ -->
+<h2>ステップ2：AI BPR（業務再設計）の提案</h2>
+
+<h3>AIに自律的に任せるプロセス</h3>
+
+<div class="card card-navy">
+  <div class="card-title" style="color:var(--navy);">① 集客→面談獲得の自動化パイプライン</div>
+  <div class="card-body">
+    SNSコンテンツの自動生成・予約投稿、DM対象リストの自動抽出・文面生成・発送手配、問い合わせの自動初期対応・カレンダー連携によるアポ自動設定。YouTube台本の自動ドラフト生成。人間は紹介ネットワーク構築と最終コンテンツ承認のみ。
+  </div>
+</div>
+
+<div class="card card-navy">
+  <div class="card-title" style="color:var(--navy);">② 面談後の自動案件化パイプライン（核心）</div>
+  <div class="card-body">
+    <strong>人間が面談で行うこと：</strong>経営者と対話し、録音データと決算書を取得する。<br>
+    <strong>その後AIが自動で実行すること：</strong><br>
+    ・録音→文字起こし→ヒアリングシート自動生成<br>
+    ・決算書PDF→自動読み取り→財務指標算出→リスクフラグ検出<br>
+    ・ノンネームシート自動生成<br>
+    ・概要書（IM）全体の自動ドラフト（バリュエーション含む）<br>
+    ・バリューアッププラン・M&A CLUBの提案書自動生成<br>
+    ・重要事項説明書・仲介契約書の自動生成→クラウドサイン連携<br>
+    <strong style="color:var(--gold);">→ 人間が面談して企業情報を渡すだけで、案件化に必要な全資料が自動生成される</strong>
+  </div>
+</div>
+
+<div class="card card-navy">
+  <div class="card-title" style="color:var(--navy);">③ マッチング→提案の自動化パイプライン</div>
+  <div class="card-body">
+    売り手情報が案件化された時点で、AIが自動でマッチング候補をスコアリング付きでリストアップ。売り手への提案許可取得は人間が対話で実施するが、リスト＋推薦理由はAIが生成。許可後、候補先へのノンネーム提案メールをパーソナライズ生成→自動送信→反応追跡→関心企業にNDA自動送付→署名後にIM自動開示。
+  </div>
+</div>
+
+<div class="card card-navy">
+  <div class="card-title" style="color:var(--navy);">④ ディールフェーズの書類・管理の自動化</div>
+  <div class="card-body">
+    意向表明書・基本合意書・SPAのドラフト自動生成、DDチェックリスト自動生成＋収集状況トラッキング、クロージング手続き管理＋期限リマインド、PMI計画書ドラフト生成。人間は条件交渉とトップ面談のファシリテーションに集中。
+  </div>
+</div>
+
+<h3>人間が担うべき「感覚系」業務（7つ）</h3>
+
+<div class="card card-gold">
+  <div class="card-title" style="color:var(--gold);">人間にしかできない仕事</div>
+  <div class="card-body">
+    ① 紹介ネットワークの構築・維持（人間関係の信頼構築）<br>
+    ② 初回面談でのヒアリング・信頼構築（経営者の本音を引き出す）<br>
+    ③ 2回目面談での詳細ヒアリング・懸念のケア<br>
+    ④ 追加インタビューでの深掘り（言語化されにくい強み・リスクの発掘）<br>
+    ⑤ 候補先リストの提案許可取得（売り手の心理に配慮した対話）<br>
+    ⑥ トップ面談のファシリテーション（経営者同士の化学反応を促す）<br>
+    ⑦ 条件交渉（双方の感情・限界値の察知、落としどころの提案）
+  </div>
+</div>
+
+<h3>なくすことができる無駄なステップ</h3>
+<div class="card card-green">
+  <div class="card-body">
+    ・<strong>手動での資料収集依頼・催促</strong>→ 自動チェックリスト送信＋受領状況の自動追跡で消滅<br>
+    ・<strong>ノンネーム・IMの手作業での作成</strong>→ 情報入力時点で自動生成。「作成」という工程自体がなくなる<br>
+    ・<strong>提案メールの1通ずつの手作成</strong>→ 一括パーソナライズ生成・自動送信で消滅<br>
+    ・<strong>NDA→IM開示の手動プロセス</strong>→ 関心フラグ→NDA自動送付→署名検知→IM自動開示の完全自動チェーン<br>
+    ・<strong>進捗状況の手動確認・報告</strong>→ ダッシュボードでリアルタイム可視化。「報告を作る」作業が消滅<br>
+    ・<strong>面談の議事録作成</strong>→ 録音→自動文字起こし→構造化要約で消滅
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ステップ3：新しい業務フロー（To-Be）
+═══════════════════════════════════════════════ -->
+<h2>ステップ3：新しい業務フロー（To-Be）</h2>
+
+<p style="font-size:10px; color:var(--ridge); margin-bottom:12px;">各ステップの主語を明記。人間が実際に手を動かすのは<span style="background:var(--gold-light);padding:1px 6px;border-radius:3px;font-weight:700;color:var(--gold);">人</span>マークのステップのみ。</p>
+
+<div class="phase-label" style="background:var(--navy); color:var(--peak);">集客→面談獲得フェーズ</div>
+
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">SNS投稿の自動生成・予約投稿</div><div class="tobe-desc">週次でコンテンツカレンダーを自動作成→各プラットフォームに予約投稿</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">DM対象リスト自動抽出→パーソナライズDM生成→発送手配</div><div class="tobe-desc">企業DBから条件抽出→文面生成→印刷・発送指示まで自動</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">問い合わせ自動対応→面談日程自動調整</div><div class="tobe-desc">AIチャットボット＋カレンダー連携でアポイント自動設定</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">紹介ネットワーク構築・維持</div><div class="tobe-desc">税理士・銀行等との関係構築。フォロー時期のリマインドはAIが通知</div></div></div>
+
+<div class="tobe-divider">▼</div>
+
+<div class="phase-label" style="background:var(--navy); color:var(--peak);">売り手フロー：面談→契約</div>
+
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">初回面談を実施（録音ON）</div><div class="tobe-desc">ヒアリング＋サービス案内＋売却戦略ロードマップ提案。面談に100%集中</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">録音→文字起こし→ヒアリングシート＋ロードマップ案を自動生成</div><div class="tobe-desc">面談終了後、自動で構造化ドキュメントが顧客管理ツールに格納される</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">2回目面談を実施（決算書を受領）</div><div class="tobe-desc">詳細ヒアリング＋重要事項説明。決算書はスキャンしてアップロード</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">決算書の自動読み取り→財務分析→重要事項説明書・契約書の自動生成</div><div class="tobe-desc">PDFアップロード→AI解析→リスクフラグ→書類一式がクラウドサインで送信準備完了</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-both">協働</div><div class="tobe-content"><div class="tobe-title">提携仲介契約の締結（クラウドサイン）</div><div class="tobe-desc">AIが生成した契約書を人間が最終確認→送信→電子署名</div></div></div>
+
+<div class="tobe-divider">▼</div>
+
+<div class="phase-label" style="background:var(--navy); color:var(--peak);">並行作業：案件化＆マッチング</div>
+
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">ヒアリング情報＋財務データからノンネーム・IM・バリュエーションを一括自動生成</div><div class="tobe-desc">契約締結をトリガーに、案件化に必要な全資料が自動で生成される</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">バリューアッププラン＋M&A CLUB提案書を自動生成</div><div class="tobe-desc">IM分析結果から改善余地を特定→提案書ドラフト→人間が面談で提案</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">マッチング候補をスコアリング付きで自動リストアップ</div><div class="tobe-desc">売り手情報＋企業DB→業種・規模・シナジーでスコアリング→推薦理由付きリスト生成</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">候補先リストの提案許可取得（売り手との対話）</div><div class="tobe-desc">AIが生成したリスト＋推薦理由を売り手に提示し、打診許可を得る</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">許可済み候補先にノンネーム提案メールを自動送信→反応追跡</div><div class="tobe-desc">パーソナライズメール生成→自動送信→開封・返信検知→関心フラグ</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">関心企業→NDA自動送付→署名検知→IM自動開示</div><div class="tobe-desc">完全自動チェーン。人間の介在なしにIM提案まで完了</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">買い手との関係構築・仲介契約締結の合意形成</div><div class="tobe-desc">トップ面談意向の確認、重要事項説明、仲介契約締結は人間が対話で実施</div></div></div>
+
+<div class="tobe-divider">▼</div>
+
+<div class="phase-label" style="background:var(--navy); color:var(--peak);">トップ面談→ディール→PMI</div>
+
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">トップ面談準備資料の自動生成</div><div class="tobe-desc">売り手・買い手情報を統合→アジェンダ・想定Q&A・論点整理を自動生成</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">トップ面談のファシリテーション</div><div class="tobe-desc">経営者同士の化学反応を促す場づくり。M&A仲介者として最大の価値発揮場面</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">面談後の議事録→報告メール案を自動生成</div><div class="tobe-desc">録音→文字起こし→構造化議事録→双方への報告ドラフト</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-human">人</div><div class="tobe-content"><div class="tobe-title">条件交渉（価格・雇用条件・表明保証等）</div><div class="tobe-desc">双方の感情を察知し、落としどころを探る。AIはシミュレーション支援のみ</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">意向表明書・基本合意書・SPA等の書類ドラフト自動生成</div><div class="tobe-desc">合意条件→テンプレート差し込み→ドラフト生成。過去事例との比較チェックも自動</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">DDチェックリスト管理＋クロージング手続き管理</div><div class="tobe-desc">必要資料リスト自動生成→収集状況トラッキング→不備アラート→期限リマインド</div></div></div>
+<div class="tobe-step"><div class="tobe-who tobe-ai">AI</div><div class="tobe-content"><div class="tobe-title">PMI計画書ドラフト自動生成</div><div class="tobe-desc">DD結果＋両社情報からPMI100日プランの自動生成</div></div></div>
+
+<!-- ═══════════════════════════════════════════════
+     補足：顧客管理ツール＆ダッシュボード構想
+═══════════════════════════════════════════════ -->
+<h2>補足：顧客管理ツール＆個人別ダッシュボード構想</h2>
+
+<h3>顧客管理ツール（CRM）の設計方針</h3>
+<div class="section-note" style="border-left:3px solid var(--navy);">
+  <strong style="color:var(--navy);">コンセプト：</strong>人間が「面談して企業情報をアップロードする」だけで、AIが案件化→マッチング→提案→書類生成まで自律実行するCRM。従来のCRMが「人間が入力して管理するツール」だったのに対し、このCRMは「AIが自律的に仕事をし、人間に次のアクションを指示するツール」。
+</div>
+
+<div class="dash-grid">
+  <div class="dash-card">
+    <div class="dash-title">案件自動生成エンジン</div>
+    <div class="dash-items">
+      ・面談録音アップロード→ヒアリングシート自動生成<br>
+      ・決算書PDF投入→財務分析＋バリュエーション自動算出<br>
+      ・ノンネーム・IM・提案書の自動ドラフト<br>
+      ・契約書（クラウドサイン連携）の自動生成<br>
+      ・ステータスが自動で「案件化済」に遷移
+    </div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-title">マッチング＆提案エンジン</div>
+    <div class="dash-items">
+      ・案件情報から候補先を自動スコアリング・リストアップ<br>
+      ・提案許可後、ノンネームメールを自動送信<br>
+      ・反応追跡→関心企業にNDA→IM自動開示<br>
+      ・買い手の温度感スコアを自動算出<br>
+      ・マッチング成立のトリガーを自動検知
+    </div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-title">ディール管理エンジン</div>
+    <div class="dash-items">
+      ・DDチェックリスト自動生成・進捗追跡<br>
+      ・意向表明書・基本合意書・SPAのドラフト管理<br>
+      ・クロージング手続きのタスク管理・期限アラート<br>
+      ・PMI計画書の自動生成<br>
+      ・ポートフォリオ→パイプライン自動遷移
+    </div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-title">ナレッジDB</div>
+    <div class="dash-items">
+      ・全面談の録音→文字起こし→要約を自動蓄積<br>
+      ・案件ごとの経緯をキーワード検索可能に<br>
+      ・過去の成約事例・バリュエーション実績を参照<br>
+      ・提案メールの反応率データを蓄積→改善
+    </div>
+  </div>
+</div>
+
+<h3>個人別ダッシュボード（毎朝これを見て動く）</h3>
+<div class="dash-grid">
+  <div class="dash-card" style="border-left:3px solid var(--gold);">
+    <div class="dash-title" style="color:var(--gold);">📊 本日の数値サマリー</div>
+    <div class="dash-items">
+      ・今月の面談数 / 目標に対する進捗率<br>
+      ・売り手契約数（ポートフォリオ増減）<br>
+      ・マッチング数 / 提案数 / トップ面談数<br>
+      ・パイプライン金額（ディール発生件数）<br>
+      ・成約数 / 成約金額
+    </div>
+  </div>
+  <div class="dash-card" style="border-left:3px solid var(--sense);">
+    <div class="dash-title" style="color:var(--sense);">🎯 今日やるべきこと（優先順）</div>
+    <div class="dash-items">
+      ・本日の面談予定（準備資料へのリンク付き）<br>
+      ・フォローが必要な顧客（最終連絡からの経過日数）<br>
+      ・提案許可を取るべき候補リスト（AI生成済み）<br>
+      ・買い手からの関心返信への対応<br>
+      ・期限が近いDD資料の催促
+    </div>
+  </div>
+  <div class="dash-card" style="border-left:3px solid var(--navy);">
+    <div class="dash-title" style="color:var(--navy);">🤖 AIが完了した作業レポート</div>
+    <div class="dash-items">
+      ・昨日生成されたノンネーム・IM（レビュー待ち）<br>
+      ・送信済み提案メールの反応状況<br>
+      ・NDA送付→署名完了→IM開示した案件<br>
+      ・自動生成された契約書・書類のステータス<br>
+      ・マッチング候補の新規追加リスト
+    </div>
+  </div>
+  <div class="dash-card" style="border-left:3px solid var(--green);">
+    <div class="dash-title" style="color:var(--green);">📋 案件パイプライン一覧</div>
+    <div class="dash-items">
+      ・全案件のステータス一覧（ファネル表示）<br>
+      ・各案件の次アクション＋期限<br>
+      ・停滞案件のアラート（X日間動きなし）<br>
+      ・ポートフォリオ→パイプライン転換率<br>
+      ・売上見込金額の推移グラフ
+    </div>
+  </div>
+</div>
+
+<div class="section-note" style="background:var(--gold-light); border-left:3px solid var(--gold); margin-top:12px;">
+  <strong style="color:var(--gold);">目指す姿：</strong>毎朝ダッシュボードを開く → 「今日やるべきこと」を確認 → 面談・電話・交渉だけに集中 → 面談後に録音と決算書をアップロード → 翌朝にはAIが案件化・マッチング候補・提案書まで完了している。人間の仕事は「人と会うこと」と「AIの成果物を確認すること」の2つだけ。
+</div>
+
+<!-- フッター -->
+<div style="text-align:center;margin-top:28px;padding-top:16px;border-top:2px solid var(--cloud);">
+  <div style="font-size:11px;font-weight:700;font-style:italic;letter-spacing:2px;color:var(--navy);">CommerceX M&A</div>
+  <div style="font-size:10px;color:var(--ridge);margin-top:4px;">見たことのない景色へ。</div>
+</div>
+
+</body>
+</html>
